@@ -8,7 +8,7 @@ import ScrollReveal from '@/components/hero/ScrollReveal'
 gsap.registerPlugin(ScrollTrigger)
 
 const STATS = [
-  { value: 500, suffix: '+', label: 'Empresas clientes' },
+  { value: 37, suffix: '+', label: 'Vehículos en flota' },
   { value: 12,  suffix: ' años', label: 'De experiencia' },
   { value: 3200, suffix: '+', label: 'Vehículos entregados' },
   { value: 98,  suffix: '%', label: 'Satisfacción' },

@@ -64,14 +64,12 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-10">
           <Link href="/#vehiculos" className={linkClass}>Vehículos</Link>
           <Link href="/planes" className={linkClass}>Planes</Link>
-          <Link href="/blog" className={linkClass}>Blog</Link>
-          <Link href="/contacto" className={linkClass}>Contacto</Link>
-          <Link
-            href="/contacto"
+          <a
+            href="tel:+542475472820"
             className="px-6 py-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all duration-400 bg-gradient-to-r from-accent to-accent-500 text-primary-900 hover:shadow-glow-accent hover:-translate-y-0.5"
           >
-            Cotizá ahora
-          </Link>
+            Llamanos: 2475-47-2820
+          </a>
         </div>
 
         {/* Mobile toggle */}
@@ -88,19 +86,23 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden glass-nav border-t border-white/5">
           <div className="container-xl py-6 flex flex-col gap-5">
-            {['/#vehiculos', '/planes', '/blog', '/contacto'].map((href, i) => (
+            {['/#vehiculos', '/planes'].map((href, i) => (
               <Link
                 key={i}
                 href={href}
                 className={linkClass}
                 onClick={() => setIsOpen(false)}
               >
-                {['Vehículos', 'Planes', 'Blog', 'Contacto'][i]}
+                {['Vehículos', 'Planes'][i]}
               </Link>
             ))}
-            <Link href="/contacto" className="btn-primary block text-center w-full" onClick={() => setIsOpen(false)}>
-              Cotizá ahora
-            </Link>
+            <a
+              href="tel:+542475472820"
+              className="btn-primary block text-center w-full"
+              onClick={() => setIsOpen(false)}
+            >
+              Llamanos: 2475-47-2820
+            </a>
           </div>
         </div>
       )}

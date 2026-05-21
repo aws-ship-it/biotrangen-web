@@ -1,11 +1,60 @@
 'use client'
 
-import Link from 'next/link'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ScrollReveal from '../hero/ScrollReveal'
 import SplitReveal from '../ui/SplitReveal'
-import { FiArrowRight } from 'react-icons/fi'
+import { FiTruck, FiFileText, FiClock, FiPhone } from 'react-icons/fi'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const STATS = [
+  {
+    value: 37,
+    suffix: '+',
+    label: 'Vehículos en flota',
+    icon: FiTruck,
+  },
+  {
+    value: 1,
+    suffix: '+',
+    label: 'Contratos desde 1 año',
+    icon: FiFileText,
+  },
+  {
+    value: 48,
+    suffix: 'HS',
+    label: 'Rta en 48hs',
+    icon: FiClock,
+  },
+]
 
 export default function UnveilSection() {
+  const numsRef = useRef<(HTMLSpanElement | null)[]>([])
+
+  useEffect(() => {
+    numsRef.current.forEach((el, idx) => {
+      if (!el) return
+      const target = STATS[idx].value
+      const obj = { val: 0 }
+
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (el) el.textContent = Math.floor(obj.val).toString()
+        },
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+      })
+    })
+  }, [])
+
   return (
     <section className="section-padding bg-primary-900 relative overflow-hidden">
       {/* Glows */}
@@ -15,61 +64,64 @@ export default function UnveilSection() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
       <div className="container-xl relative z-10">
+        {/* Title */}
         <ScrollReveal>
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-accent text-[10px] tracking-[0.5em] uppercase font-light mb-6 block">
-              A tu medida
+              ¿No encontrás lo que buscás?
             </span>
             <SplitReveal className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              ¿No encontrás lo que buscás?
+              Consultanos
             </SplitReveal>
-
-            <p className="text-xl text-white/40 font-light mb-5 leading-relaxed">
-              Descubrí soluciones <span className="text-accent font-semibold">a tu medida</span>.
-              En Biotrangen, el vehículo ideal siempre existe.
-            </p>
-
-            <p className="text-base text-white/25 font-light leading-relaxed max-w-2xl mx-auto">
-              Nuestra flota corporativa cuenta con decenas de opciones. Si no ves lo que necesitás,
-              <span className="text-accent/70 font-medium"> nuestros especialistas en movilidad </span>
+            <p className="text-xl text-white/40 font-light leading-relaxed">
+              Nuestra flota corporativa cuenta con decenas de opciones.{' '}
+              <span className="text-accent font-semibold">Nuestros especialistas en movilidad</span>{' '}
               encontrarán la solución perfecta para tu empresa.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* CTA Buttons */}
+        {/* Stats Grid */}
         <ScrollReveal delay={0.2}>
-          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
-            <Link
-              href="/contacto"
-              className="group flex items-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-accent to-accent-500 text-primary-900 font-bold text-base transition-all duration-400 hover:shadow-glow-accent hover:-translate-y-0.5"
-            >
-              Consultá sin compromiso
-              <FiArrowRight className="group-hover:translate-x-1 transition-transform duration-300" size={18} />
-            </Link>
-
-            <a
-              href="tel:+5492262XXX"
-              className="flex items-center gap-3 px-10 py-4 rounded-xl glass text-white/60 hover:text-white font-semibold text-base transition-all duration-400 hover:border-accent/30 hover:-translate-y-0.5"
-            >
-              Llamanos ahora
-            </a>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+            {STATS.map((stat, idx) => {
+              const Icon = stat.icon
+              return (
+                <div
+                  key={idx}
+                  className="glass-card rounded-2xl p-8 text-center group hover:border-accent/20 hover:-translate-y-1 transition-all duration-500"
+                >
+                  <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-accent/10 flex items-center justify-center border border-accent/15 group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-500">
+                    <Icon className="text-accent" size={28} strokeWidth={1.5} />
+                  </div>
+                  <p className="font-heading text-5xl font-black text-white mb-2 tabular-nums">
+                    <span ref={(el) => { numsRef.current[idx] = el }}>0</span>
+                    <span className="text-accent">{stat.suffix}</span>
+                  </p>
+                  <p className="text-white/40 text-sm font-light">{stat.label}</p>
+                </div>
+              )
+            })}
           </div>
         </ScrollReveal>
 
-        {/* Trust indicators */}
+        {/* Phone CTA */}
         <ScrollReveal delay={0.4}>
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              { value: '42+', label: 'Vehículos en flota' },
-              { value: '1+', label: 'Desde 1 año de contrato' },
-              { value: '48h', label: 'Respuesta garantizada' },
-            ].map((item, idx) => (
-              <div key={idx} className="text-center">
-                <div className="font-heading text-4xl font-black text-accent mb-2">{item.value}</div>
-                <p className="text-white/30 text-sm font-light">{item.label}</p>
+          <div className="text-center">
+            <a
+              href="tel:+542475472820"
+              className="group inline-flex items-center gap-4 px-10 py-5 rounded-2xl glass hover:border-accent/30 transition-all duration-500 hover:-translate-y-0.5"
+            >
+              <div className="w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-all duration-300">
+                <FiPhone className="text-accent" size={22} />
               </div>
-            ))}
+              <div className="text-left">
+                <p className="text-white/40 text-xs font-light uppercase tracking-wider">Llamanos</p>
+                <p className="text-white font-heading text-2xl font-bold group-hover:text-accent transition-colors duration-300">
+                  2475-47-2820
+                </p>
+              </div>
+            </a>
           </div>
         </ScrollReveal>
       </div>

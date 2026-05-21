@@ -35,7 +35,6 @@ export default function Footer() {
               <li><Link href="/" className={linkClass}>Inicio</Link></li>
               <li><Link href="/vehiculos" className={linkClass}>Vehículos</Link></li>
               <li><Link href="/planes" className={linkClass}>Planes</Link></li>
-              <li><Link href="/blog" className={linkClass}>Blog</Link></li>
             </ul>
           </div>
 
@@ -61,10 +60,10 @@ export default function Footer() {
                 <FiMapPin size={16} className="text-accent/60 flex-shrink-0" />
                 <span>Calle 52 Nº 1096, Colón, Bs. As.</span>
               </div>
-              <div className="flex items-center gap-3 text-white/30">
+              <a href="tel:+542475472820" className="flex items-center gap-3 text-white/30 hover:text-accent transition-colors duration-300">
                 <FiPhone size={16} className="text-accent/60 flex-shrink-0" />
-                <span>+54 (XXX) XXXX-XXXX</span>
-              </div>
+                <span>2475-47-2820</span>
+              </a>
               <div className="flex items-center gap-3 text-white/30">
                 <FiMail size={16} className="text-accent/60 flex-shrink-0" />
                 <span>contacto@biotrangen.com.ar</span>

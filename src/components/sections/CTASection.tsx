@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import ScrollReveal from '@/components/hero/ScrollReveal'
 import MagneticButton from '@/components/ui/MagneticButton'
 import SplitReveal from '@/components/ui/SplitReveal'
@@ -29,18 +28,18 @@ export default function CTASection() {
         <ScrollReveal direction="up">
           <div className="flex flex-col sm:flex-row gap-5 justify-center">
             <MagneticButton>
-              <Link href="/contacto">
+              <a href="https://wa.me/542475472820" target="_blank" rel="noopener noreferrer">
                 <button className="group flex items-center gap-3 px-10 py-4 rounded-xl bg-gradient-to-r from-accent to-accent-500 text-primary-900 font-bold text-base transition-all duration-400 hover:shadow-glow-accent hover:-translate-y-0.5">
-                  Cotizá online
+                  Escribinos por WhatsApp
                   <FiArrowUpRight className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" size={18} />
                 </button>
-              </Link>
+              </a>
             </MagneticButton>
             <MagneticButton>
-              <a href="tel:+5400000000">
+              <a href="tel:+542475472820">
                 <button className="group flex items-center gap-3 px-10 py-4 rounded-xl glass text-white/70 hover:text-white font-semibold text-base transition-all duration-400 hover:border-accent/30 hover:-translate-y-0.5">
                   <FiPhone size={18} />
-                  Llamanos ahora
+                  2475-47-2820
                 </button>
               </a>
             </MagneticButton>

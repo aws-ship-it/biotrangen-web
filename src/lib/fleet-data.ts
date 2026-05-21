@@ -11,12 +11,16 @@ export interface Vehicle {
   categoria: 'alta' | 'media' | 'baja' | 'utilitario'
   precio_mes?: number
   imagen?: string
+  galeria?: string[]
   estado?: 'Disponible' | 'Alquilada' | 'A consultar'
   specs?: {
     motor?: string
     combustible?: string
     transmision?: string
     capacidad?: string
+    traccion?: string
+    potencia_cv?: number
+    torque_nm?: number
   }
 }
 
@@ -30,13 +34,17 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'SUV',
     fabricacion_anio: '2023',
     categoria: 'alta',
-    imagen: '/vehicles/nissan-xtrail.png',
+    imagen: '/images/fleet/nissan-xtrail-profile.png',
+    galeria: ['/images/fleet/nissan-xtrail-profile.png', '/vehicles/nissan-xtrail.jpg', '/vehicles/nissan-xtrail.png'],
     estado: 'Alquilada',
     specs: {
       motor: '2.0L',
       combustible: 'Diesel',
       transmision: 'Automática',
       capacidad: '7 pasajeros',
+      traccion: '4x4',
+      potencia_cv: 150,
+      torque_nm: 320,
     },
   },
   {
@@ -47,13 +55,17 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'SUV',
     fabricacion_anio: '2023',
     categoria: 'alta',
-    imagen: '/vehicles/subaru.png',
+    imagen: '/images/fleet/subaru-forester-profile.png',
+    galeria: ['/images/fleet/subaru-forester-profile.png', '/vehicles/subaru.jpg', '/vehicles/subaru.png'],
     estado: 'Disponible',
     specs: {
       motor: '2.0L',
       combustible: 'Nafta',
       transmision: 'Automática',
       capacidad: '5 pasajeros',
+      traccion: 'AWD',
+      potencia_cv: 156,
+      torque_nm: 196,
     },
   },
   {
@@ -64,12 +76,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Pickup',
     fabricacion_anio: '2023',
     categoria: 'alta',
-    imagen: '/vehicles/hilux.png',
+    imagen: '/images/fleet/toyota-hilux-profile.png',
+    galeria: ['/images/fleet/toyota-hilux-profile.png', '/vehicles/hilux.avif', '/vehicles/hilux.png'],
     specs: {
       motor: '2.8L',
       combustible: 'Diesel',
       transmision: 'Automática',
       capacidad: '2-5 pasajeros',
+      traccion: '4x4',
+      potencia_cv: 204,
+      torque_nm: 500,
     },
   },
   {
@@ -80,12 +96,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Sedán',
     fabricacion_anio: '2023',
     categoria: 'media',
-    imagen: '/vehicles/corolla.png',
+    imagen: '/images/fleet/corolla.png',
+    galeria: ['/images/fleet/corolla.png', '/vehicles/corolla.jpeg', '/vehicles/corolla.png'],
     specs: {
       motor: '1.8L',
       combustible: 'Nafta',
       transmision: 'Automática',
       capacidad: '5 pasajeros',
+      traccion: 'Delantera',
+      potencia_cv: 140,
+      torque_nm: 172,
     },
   },
   {
@@ -96,12 +116,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Furgón',
     fabricacion_anio: '2023',
     categoria: 'utilitario',
-    imagen: '/vehicles/partner.png',
+    imagen: '/images/fleet/peugeot-partner-profile.png',
+    galeria: ['/images/fleet/peugeot-partner-profile.png', '/vehicles/partner.jpeg', '/vehicles/partner.png'],
     specs: {
       motor: '1.6L',
       combustible: 'Diesel',
       transmision: 'Manual',
       capacidad: 'Carga',
+      traccion: 'Delantera',
+      potencia_cv: 92,
+      torque_nm: 215,
     },
   },
   {
@@ -112,12 +136,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Furgón',
     fabricacion_anio: '2023',
     categoria: 'utilitario',
-    imagen: '/vehicles/berlingo.png',
+    imagen: '/images/fleet/citroen-berlingo-profile.png',
+    galeria: ['/images/fleet/citroen-berlingo-profile.png', '/vehicles/berlingo.jpg', '/vehicles/berlingo.png'],
     specs: {
       motor: '1.6L',
       combustible: 'Diesel',
       transmision: 'Manual',
       capacidad: 'Carga',
+      traccion: 'Delantera',
+      potencia_cv: 92,
+      torque_nm: 215,
     },
   },
   {
@@ -128,13 +156,17 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'SUV',
     fabricacion_anio: '2023',
     categoria: 'media',
-    imagen: '/vehicles/tracker.png',
+    imagen: '/images/fleet/chevrolet-tracker-profile.png',
+    galeria: ['/images/fleet/chevrolet-tracker-profile.png', '/vehicles/tracker.jpeg', '/vehicles/tracker.png'],
     estado: 'Alquilada',
     specs: {
       motor: '1.2T',
       combustible: 'Nafta',
       transmision: 'Automática',
       capacidad: '5 pasajeros',
+      traccion: 'Delantera',
+      potencia_cv: 132,
+      torque_nm: 210,
     },
   },
   {
@@ -145,12 +177,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Sedán',
     fabricacion_anio: '2023',
     categoria: 'baja',
-    imagen: '/vehicles/yaris.png',
+    imagen: '/images/fleet/toyota-yaris-profile.png',
+    galeria: ['/images/fleet/toyota-yaris-profile.png', '/vehicles/yaris.jpeg', '/vehicles/yaris.png'],
     specs: {
       motor: '1.5L',
       combustible: 'Nafta',
       transmision: 'Automática',
       capacidad: '5 pasajeros',
+      traccion: 'Delantera',
+      potencia_cv: 107,
+      torque_nm: 140,
     },
   },
   {
@@ -161,12 +197,16 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Pickup',
     fabricacion_anio: '2023',
     categoria: 'media',
-    imagen: '/vehicles/frontier.png',
+    imagen: '/images/fleet/nissan-frontier-profile.png',
+    galeria: ['/images/fleet/nissan-frontier-profile.png', '/vehicles/frontier.jpeg', '/vehicles/frontier.png'],
     specs: {
       motor: '2.3L',
       combustible: 'Diesel',
       transmision: 'Automática',
       capacidad: '2-5 pasajeros',
+      traccion: '4x4',
+      potencia_cv: 163,
+      torque_nm: 403,
     },
   },
 ]

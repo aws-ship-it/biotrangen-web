@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import PlansSection from '@/components/sections/PlansSection'
 import { FiCheckCircle, FiTrendingDown, FiRefreshCw, FiChevronDown, FiArrowRight } from 'react-icons/fi'
 
 // export const metadata = {
@@ -99,10 +98,6 @@ export default function PlanesPage() {
         </div>
       </section>
 
-      {/* Pricing Module - Wrapped with styling */}
-      <div className="bg-black py-12">
-        <PlansSection />
-      </div>
 
       {/* Modern FAQ */}
       <section className="py-32 bg-zinc-950 relative overflow-hidden">
@@ -142,17 +137,17 @@ export default function PlanesPage() {
       </section>
 
       {/* Premium CTA */}
-      <section className="py-24 relative overflow-hidden border-t border-white/10">
+      <section className="py-24 relative overflow-hidden border-t border-white/10 noise">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2666&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-primary/50"></div>
         
         <div className="container-xl relative z-10 text-center">
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">¿Listo para evolucionar?</h2>
-          <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white">¿Listo para evolucionar?</h2>
+          <p className="text-xl text-text-muted mb-10 max-w-2xl mx-auto">
             Contacta a uno de nuestros asesores corporativos para diseñar un plan a la medida de tu flota.
           </p>
-          <a href="/contacto" className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent/90 text-black font-bold rounded-full transition-transform hover:scale-105">
-            Cotizar a medida
+          <a href="tel:+542475472820" className="btn-primary inline-flex items-center gap-2 glow-accent hover:scale-105 text-lg">
+            Llamanos: 2475-47-2820
             <FiArrowRight size={20} />
           </a>
         </div>

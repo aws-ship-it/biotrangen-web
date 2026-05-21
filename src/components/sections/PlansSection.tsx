@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+
 import { RENTAL_PLANS } from '@/lib/fleet-data'
 import ScrollReveal from '@/components/hero/ScrollReveal'
 import SplitReveal from '@/components/ui/SplitReveal'
@@ -131,16 +131,16 @@ export default function PlansSection() {
                   ))}
                 </ul>
 
-                <Link
-                  href="/contacto"
+                <a
+                  href="tel:+542475472820"
                   className={`block text-center w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 ${
                     selectedDuration === plan.duration
                       ? 'bg-gradient-to-r from-accent to-accent-500 text-primary-900 hover:shadow-glow-accent'
                       : 'glass text-white/60 hover:text-white hover:border-white/15'
                   }`}
                 >
-                  Solicitar cotización
-                </Link>
+                  Llamanos: 2475-47-2820
+                </a>
               </div>
             </ScrollReveal>
           ))}

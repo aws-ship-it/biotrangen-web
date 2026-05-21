@@ -1,46 +1,43 @@
 'use client'
 
-import Link from 'next/link'
 import Image from 'next/image'
-import { FiArrowRight } from 'react-icons/fi'
+import { FiPhone } from 'react-icons/fi'
 
 export default function UnveilCard() {
   return (
-    <div className="glass-card rounded-2xl overflow-hidden hover:border-accent/20 transition-all duration-500 hover:-translate-y-1 h-full flex flex-col">
+    <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 h-full flex flex-col pt-4">
       {/* Image area */}
-      <div className="relative h-52 overflow-hidden bg-gradient-to-br from-accent/5 to-primary-800/50 flex items-center justify-center group">
+      <div className="relative h-48 sm:h-56 bg-transparent flex items-center justify-center group">
         <Image
-          src="/vehicles/unveil.jpeg"
+          src="/images/fleet/unveil.png"
           alt="Consultá por tu auto ideal"
           fill
-          className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
-          sizes="(max-width: 768px) 100vw, 320px"
+          className="object-contain mix-blend-multiply scale-[1.1] sm:scale-[1.2] -translate-y-2 opacity-80 group-hover:opacity-100 group-hover:scale-[1.25] group-hover:-translate-y-4 transition-all duration-700"
+          sizes="(max-width: 768px) 100vw, 380px"
         />
-        {/* Overlay gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="p-6 flex-1 flex flex-col">
-        <h3 className="font-heading text-lg font-bold text-white mb-3">
+      <div className="p-6 flex-1 flex flex-col bg-white">
+        <h3 className="font-heading text-xl font-bold text-gray-900 mb-3">
           ¿Tu auto ideal?
         </h3>
-        <p className="text-white/30 text-sm font-light leading-relaxed mb-6">
+        <p className="text-gray-400 text-sm font-light leading-relaxed mb-6">
           No encontrás lo que buscás? Consultanos por el vehículo que necesitás.
         </p>
 
         {/* Consultar badge */}
-        <div className="mb-6 p-4 rounded-xl bg-accent/8 border border-accent/10 hover:bg-accent/12 transition-colors duration-300">
-          <p className="text-accent font-heading font-bold">Consultá aquí</p>
+        <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors duration-300">
+          <p className="text-emerald-700 font-heading font-bold">Consultá aquí</p>
         </div>
 
         {/* CTA */}
-        <Link href="/contacto" className="mt-auto">
-          <button className="w-full py-3 rounded-xl glass text-white/60 hover:text-accent hover:border-accent/20 transition-all duration-300 flex items-center justify-center gap-2 text-sm font-semibold group">
-            Solicitar cotización
-            <FiArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
+        <a href="tel:+542475472820" className="mt-auto">
+          <button className="w-full py-3.5 rounded-xl bg-gray-900 text-white hover:bg-accent hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2 text-sm font-semibold group">
+            <FiPhone size={16} />
+            2475-47-2820
           </button>
-        </Link>
+        </a>
       </div>
     </div>
   )
