@@ -65,10 +65,10 @@ export default function Navbar() {
           <Link href="/#vehiculos" className={linkClass}>Vehículos</Link>
           <Link href="/planes" className={linkClass}>Planes</Link>
           <a
-            href="tel:+542475472820"
+            href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20vehicular"
             className="px-6 py-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all duration-400 bg-gradient-to-r from-accent to-accent-500 text-primary-900 hover:shadow-glow-accent hover:-translate-y-0.5"
           >
-            Llamanos: 2475-47-2820
+            Consultanos por WhatsApp
           </a>
         </div>
 
@@ -97,11 +97,11 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="tel:+542475472820"
+              href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20vehicular"
               className="btn-primary block text-center w-full"
               onClick={() => setIsOpen(false)}
             >
-              Llamanos: 2475-47-2820
+              Consultanos por WhatsApp
             </a>
           </div>
         </div>

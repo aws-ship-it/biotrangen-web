@@ -214,12 +214,14 @@ export default function VehicleDetailPage({ params }: PageProps) {
               </div>
 
               <div className="space-y-4">
-                <button className="w-full btn-primary glow-accent text-lg">
-                  Solicitar Cotización
-                </button>
-                <button className="w-full btn-glass">
-                  Contactar Asesor
-                </button>
+                <a
+                  href={`https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20de%20un%20veh%C3%ADculo`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full btn-primary glow-accent text-lg text-center"
+                >
+                  Consultar por WhatsApp
+                </a>
               </div>
             </div>
 

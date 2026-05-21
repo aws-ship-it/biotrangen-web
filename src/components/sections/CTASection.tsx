@@ -36,7 +36,11 @@ export default function CTASection() {
               </a>
             </MagneticButton>
             <MagneticButton>
-              <a href="tel:+542475472820">
+              <a
+                href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20vehicular"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <button className="group flex items-center gap-3 px-10 py-4 rounded-xl glass text-white/70 hover:text-white font-semibold text-base transition-all duration-400 hover:border-accent/30 hover:-translate-y-0.5">
                   <FiPhone size={18} />
                   2475-47-2820

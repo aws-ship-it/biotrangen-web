@@ -96,7 +96,7 @@ export const SAMPLE_VEHICLES: Vehicle[] = [
     tipo: 'Sedán',
     fabricacion_anio: '2023',
     categoria: 'media',
-    imagen: '/images/fleet/corolla.png',
+    imagen: '/images/fleet/toyota-corolla-profile.png',
     galeria: ['/images/fleet/corolla.png', '/vehicles/corolla.jpeg', '/vehicles/corolla.png'],
     specs: {
       motor: '1.8L',

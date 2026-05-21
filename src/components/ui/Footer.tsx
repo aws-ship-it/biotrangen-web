@@ -58,7 +58,7 @@ export default function Footer() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center gap-3 text-white/30">
                 <FiMapPin size={16} className="text-accent/60 flex-shrink-0" />
-                <span>Calle 52 Nº 1096, Colón, Bs. As.</span>
+                <span>Rojas, Prov. de Buenos Aires</span>
               </div>
               <a href="tel:+542475472820" className="flex items-center gap-3 text-white/30 hover:text-accent transition-colors duration-300">
                 <FiPhone size={16} className="text-accent/60 flex-shrink-0" />

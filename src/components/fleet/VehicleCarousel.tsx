@@ -69,49 +69,61 @@ export default function VehicleCarousel() {
           ))}
         </div>
 
-        {/* Carousel container */}
+        {/* Desktop: grid 4 columnas — Mobile: carrusel horizontal */}
         <div className="relative group">
+
+          {/* Grid para pantallas grandes */}
+          <div className="hidden lg:grid lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-16">
+            {filteredVehicles.map((vehicle, idx) => (
+              <ScrollReveal key={vehicle.id} direction="up" delay={idx * 0.1}>
+                <VehicleCard vehicle={vehicle} />
+              </ScrollReveal>
+            ))}
+            <ScrollReveal key={`unveil-${activeCategory}`} direction="up" delay={filteredVehicles.length * 0.1}>
+              <UnveilCard />
+            </ScrollReveal>
+          </div>
+
+          {/* Carrusel para mobile/tablet */}
           <div
             ref={carouselRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth pb-6 snap-x snap-mandatory"
-            style={{ scrollBehavior: 'smooth', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            className="lg:hidden flex gap-5 overflow-x-auto scroll-smooth pb-6 pt-14 snap-x snap-mandatory"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {filteredVehicles.map((vehicle, idx) => (
               <ScrollReveal
                 key={vehicle.id}
                 direction="up"
                 delay={idx * 0.1}
-                className="flex-shrink-0 w-80 snap-center"
+                className="flex-shrink-0 w-[80vw] max-w-xs snap-center"
               >
                 <VehicleCard vehicle={vehicle} />
               </ScrollReveal>
             ))}
-
-            {/* Unveil Card */}
             <ScrollReveal
               key={`unveil-${activeCategory}`}
               direction="up"
               delay={filteredVehicles.length * 0.1}
-              className="flex-shrink-0 w-80 snap-center"
+              className="flex-shrink-0 w-[80vw] max-w-xs snap-center"
             >
               <UnveilCard />
             </ScrollReveal>
           </div>
 
-          {/* Scroll buttons — glass style */}
+          {/* Flechas para mobile */}
           <button
             onClick={() => scroll('left')}
-            className="absolute -left-6 top-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center w-12 h-12 rounded-full glass text-white/70 hover:text-accent hover:border-accent/30 transition-all duration-300 opacity-0 group-hover:opacity-100"
-            aria-label="Scroll left"
+            className="absolute -left-4 top-1/2 -translate-y-1/2 lg:hidden flex items-center justify-center w-10 h-10 rounded-full glass text-white/70 hover:text-accent transition-all duration-300"
+            aria-label="Anterior"
           >
-            <FiChevronLeft size={22} />
+            <FiChevronLeft size={20} />
           </button>
           <button
             onClick={() => scroll('right')}
-            className="absolute -right-6 top-1/2 -translate-y-1/2 hidden lg:flex items-center justify-center w-12 h-12 rounded-full glass text-white/70 hover:text-accent hover:border-accent/30 transition-all duration-300 opacity-0 group-hover:opacity-100"
-            aria-label="Scroll right"
+            className="absolute -right-4 top-1/2 -translate-y-1/2 lg:hidden flex items-center justify-center w-10 h-10 rounded-full glass text-white/70 hover:text-accent transition-all duration-300"
+            aria-label="Siguiente"
           >
-            <FiChevronRight size={22} />
+            <FiChevronRight size={20} />
           </button>
         </div>
 

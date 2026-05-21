@@ -105,18 +105,20 @@ export default function UnveilSection() {
           </div>
         </ScrollReveal>
 
-        {/* Phone CTA */}
+        {/* WhatsApp CTA */}
         <ScrollReveal delay={0.4}>
           <div className="text-center">
             <a
-              href="tel:+542475472820"
+              href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20vehicular"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-4 px-10 py-5 rounded-2xl glass hover:border-accent/30 transition-all duration-500 hover:-translate-y-0.5"
             >
               <div className="w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-all duration-300">
                 <FiPhone className="text-accent" size={22} />
               </div>
               <div className="text-left">
-                <p className="text-white/40 text-xs font-light uppercase tracking-wider">Llamanos</p>
+                <p className="text-white/40 text-xs font-light uppercase tracking-wider">WhatsApp</p>
                 <p className="text-white font-heading text-2xl font-bold group-hover:text-accent transition-colors duration-300">
                   2475-47-2820
                 </p>

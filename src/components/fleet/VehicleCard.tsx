@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import type { Vehicle } from '@/lib/fleet-data'
 import { FiArrowRight } from 'react-icons/fi'
 
@@ -9,82 +8,117 @@ interface VehicleCardProps {
   vehicle: Vehicle
 }
 
+const WA_BASE = 'https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20el%20'
+
 export default function VehicleCard({ vehicle }: VehicleCardProps) {
+  const isNew = vehicle.estado === 'Disponible'
+
   const tags = [
-    vehicle.estado === 'Disponible' ? 'Nuevo' : null,
+    isNew ? 'Nuevo' : null,
     vehicle.fabricacion_anio,
     vehicle.specs?.combustible,
     vehicle.specs?.traccion ? `Tracción ${vehicle.specs.traccion}` : null,
-    vehicle.specs?.transmision ? `Transmisión ${vehicle.specs.transmision.toLowerCase()}` : null,
-  ].filter(Boolean)
+    vehicle.specs?.transmision ? `Transmisión ${vehicle.specs.transmision}` : null,
+  ].filter(Boolean) as string[]
 
   return (
-    <div className="group glass-card rounded-2xl hover:-translate-y-1 h-full flex flex-col pt-4 overflow-visible border border-white/10 hover:border-accent/30 transition-all duration-500">
-      {/* Image container — seamless cutout effect */}
-      <div className="relative h-48 sm:h-56 bg-transparent flex items-center justify-center">
+    <div className="group relative flex flex-col transition-all duration-500 hover:-translate-y-5">
+
+      {/*
+        Auto: PNG transparente, grande, alineado al fondo.
+        Flota sobre el fondo oscuro de la página.
+        h-56 = 224px — suficiente para que el auto sea imponente.
+      */}
+      <div className="relative h-56 z-10">
         <Image
           src={vehicle.imagen || '/images/fleet/unveil.png'}
           alt={`${vehicle.marca} ${vehicle.modelo}`}
           fill
-          className="object-contain scale-[1.2] sm:scale-[1.3] -translate-y-4 transition-transform duration-700 group-hover:scale-[1.35] group-hover:-translate-y-6"
-          sizes="(max-width: 768px) 100vw, 380px"
+          className="object-contain object-bottom
+                     drop-shadow-[0_20px_30px_rgba(0,0,0,0.4)]
+                     transition-transform duration-700
+                     group-hover:scale-[1.06] group-hover:-translate-y-3"
+          sizes="(max-width: 768px) 100vw, 320px"
         />
       </div>
 
-      {/* Content area */}
-      <div className="p-6 flex flex-col flex-1 bg-white/5 backdrop-blur-md rounded-b-2xl border-t border-white/5">
-        {/* Title — Marca y Modelo */}
-        <h3 className="font-heading text-xl font-bold text-white mb-3">
-          {vehicle.modelo}{' '}
-          <span className="text-gray-400 font-normal">{vehicle.marca}</span>
-        </h3>
+      {/*
+        Card blanca:
+        -mt-20 = sube 80px bajo el auto → las ruedas parecen "apoyarse" en la card.
+        El gradiente de 80px borra el borde duro entre el auto y la card blanca.
+      */}
+      <div
+        className="rounded-2xl flex flex-col flex-1
+                   shadow-[0_8px_32px_rgba(0,0,0,0.16)]
+                   group-hover:shadow-[0_32px_80px_rgba(0,0,0,0.30)]
+                   transition-shadow duration-500"
+        style={{
+          marginTop: '-80px',
+          background: 'linear-gradient(to bottom, transparent 0px, #ffffff 80px)',
+        }}
+      >
+        <div className="pt-24 px-5 pb-5 flex flex-col flex-1">
 
-        {/* Tags / Badges */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          {tags.map((tag, i) => (
-            <span
-              key={i}
-              className={`px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase border transition-colors duration-300 ${
-                i === 0 && vehicle.estado === 'Disponible'
-                  ? 'bg-accent/10 text-accent border-accent/20'
-                  : i === 1
-                  ? 'bg-white/10 text-white border-white/20'
-                  : 'bg-white/5 text-gray-300 border-white/10'
-              }`}
-            >
-              {tag}
-            </span>
-          ))}
+          {/* Modelo + Marca */}
+          <h3 className="text-[1.15rem] font-bold text-gray-900 mb-2.5 leading-tight">
+            {vehicle.modelo}{' '}
+            <span className="font-normal text-gray-400">{vehicle.marca}</span>
+          </h3>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {tags.map((tag, i) => (
+              <span
+                key={i}
+                className={`px-2.5 py-[3px] rounded-full text-[10px] font-semibold uppercase tracking-wide ${
+                  tag === 'Nuevo'
+                    ? 'bg-emerald-500 text-white'
+                    : i === (isNew ? 1 : 0)
+                    ? 'bg-gray-900 text-white'
+                    : 'bg-gray-100 text-gray-600 border border-gray-200'
+                }`}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Stats */}
+          <div className="space-y-2.5 mb-5 mt-auto">
+            {vehicle.specs?.torque_nm && (
+              <div>
+                <p className="text-[1.4rem] font-bold text-gray-900 leading-none">
+                  {vehicle.specs.torque_nm}{' '}
+                  <span className="text-sm font-normal text-gray-400">Nm</span>
+                </p>
+                <p className="text-[9px] uppercase tracking-widest text-gray-400 font-semibold mt-0.5">Torque</p>
+              </div>
+            )}
+            {vehicle.specs?.potencia_cv && (
+              <div>
+                <p className="text-[1.4rem] font-bold text-gray-900 leading-none">
+                  {vehicle.specs.potencia_cv}{' '}
+                  <span className="text-sm font-normal text-gray-400">CV</span>
+                </p>
+                <p className="text-[9px] uppercase tracking-widest text-gray-400 font-semibold mt-0.5">Potencia (CV)</p>
+              </div>
+            )}
+          </div>
+
+          {/* CTA */}
+          <a
+            href={`${WA_BASE}${encodeURIComponent(vehicle.modelo + ' ' + vehicle.marca)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-3 rounded-xl bg-gray-900 text-white font-semibold text-sm text-center
+                       flex items-center justify-center gap-2
+                       hover:bg-green-600 transition-colors duration-300"
+          >
+            Consultar por WhatsApp
+            <FiArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-300" />
+          </a>
+
         </div>
-
-        {/* Performance Stats */}
-        <div className="space-y-4 mb-6 mt-auto">
-          {vehicle.specs?.torque_nm && (
-            <div>
-              <p className="text-2xl font-bold text-white">
-                {vehicle.specs.torque_nm} <span className="text-base font-normal text-gray-400">Nm</span>
-              </p>
-              <p className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold mt-1">Torque</p>
-            </div>
-          )}
-          {vehicle.specs?.potencia_cv && (
-            <div>
-              <p className="text-2xl font-bold text-white">
-                {vehicle.specs.potencia_cv} <span className="text-base font-normal text-gray-400">CV</span>
-              </p>
-              <p className="text-[10px] uppercase tracking-wider text-gray-500 font-semibold mt-1">Potencia (CV)</p>
-            </div>
-          )}
-        </div>
-
-        {/* CTA Button — Explora en detalle */}
-        <Link
-          href={`/vehiculos/${vehicle.id}`}
-          className="group/btn w-full py-3.5 rounded-xl border border-white/10 bg-white/5 text-white font-semibold text-sm text-center flex items-center justify-center gap-2 hover:bg-accent hover:text-black hover:border-accent transition-all duration-300"
-        >
-          Explora en detalle
-          <FiArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform duration-300" />
-        </Link>
       </div>
     </div>
   )

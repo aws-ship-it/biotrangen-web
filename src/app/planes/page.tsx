@@ -146,8 +146,13 @@ export default function PlanesPage() {
           <p className="text-xl text-text-muted mb-10 max-w-2xl mx-auto">
             Contacta a uno de nuestros asesores corporativos para diseñar un plan a la medida de tu flota.
           </p>
-          <a href="tel:+542475472820" className="btn-primary inline-flex items-center gap-2 glow-accent hover:scale-105 text-lg">
-            Llamanos: 2475-47-2820
+          <a
+            href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20un%20plan%20de%20renting"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary inline-flex items-center gap-2 glow-accent hover:scale-105 text-lg"
+          >
+            Consultar por WhatsApp
             <FiArrowRight size={20} />
           </a>
         </div>

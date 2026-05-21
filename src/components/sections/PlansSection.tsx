@@ -132,14 +132,16 @@ export default function PlansSection() {
                 </ul>
 
                 <a
-                  href="tel:+542475472820"
+                  href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20un%20plan%20de%20renting"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`block text-center w-full py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 ${
                     selectedDuration === plan.duration
                       ? 'bg-gradient-to-r from-accent to-accent-500 text-primary-900 hover:shadow-glow-accent'
                       : 'glass text-white/60 hover:text-white hover:border-white/15'
                   }`}
                 >
-                  Llamanos: 2475-47-2820
+                  Consultar por WhatsApp
                 </a>
               </div>
             </ScrollReveal>

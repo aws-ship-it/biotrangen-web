@@ -182,8 +182,8 @@ export default function PremiumCarScrubHero() {
   }, [isMobile])
 
   return (
-    // Outer wrapper defines total scroll distance
-    <div ref={wrapperRef} style={{ height: SCROLL_HEIGHT }} className="relative">
+    // Outer wrapper defines total scroll distance (mobile = 100vh, desktop = full scrub height)
+    <div ref={wrapperRef} style={{ height: isMobile ? '100svh' : SCROLL_HEIGHT }} className="relative">
 
       {/* ── Sticky viewport ─────────────────────────────────────────── */}
       <section className="sticky top-0 w-full h-screen overflow-hidden bg-black">
@@ -244,21 +244,29 @@ export default function PremiumCarScrubHero() {
           </div>
         ))}
 
-        {/* Mobile — copy estático con el mensaje final */}
+        {/* Mobile — copy estático */}
         {isMobile && (
-          <div className="absolute inset-0 z-20 flex flex-col justify-center px-8 pointer-events-none">
-            <span className="text-accent text-[10px] tracking-[0.5em] uppercase font-light mb-5 block">
+          <div className="absolute inset-0 z-20 flex flex-col justify-end px-6 pb-16 pointer-events-none">
+            <span className="text-accent text-[10px] tracking-[0.5em] uppercase font-light mb-4 block">
               BIOTRANGEN RENTING
             </span>
             <h2
-              className="font-heading text-5xl font-black text-white leading-[0.92] mb-5"
+              className="font-heading text-4xl font-black text-white leading-[0.95] mb-4"
               style={{ letterSpacing: '-0.03em' }}
             >
-              Un viaje.<br />Mil formas<br />de vivirlo.
+              Movilidad<br />sin límites.
             </h2>
-            <p className="font-body text-white/50 font-light">
-              Renting vehicular premium para tu empresa.
+            <p className="font-body text-sm text-white/60 font-light leading-relaxed max-w-xs">
+              Renting vehicular premium para tu empresa o uso personal.
             </p>
+            <a
+              href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20renting%20vehicular"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-block w-full text-center py-4 rounded-2xl bg-gradient-to-r from-accent to-amber-500 text-black font-bold text-base"
+            >
+              Consultar por WhatsApp
+            </a>
           </div>
         )}
 

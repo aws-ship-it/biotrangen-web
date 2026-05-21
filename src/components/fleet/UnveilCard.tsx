@@ -32,10 +32,14 @@ export default function UnveilCard() {
         </div>
 
         {/* CTA */}
-        <a href="tel:+542475472820" className="mt-auto">
-          <button className="w-full py-3.5 rounded-xl bg-gray-900 text-white hover:bg-accent hover:text-gray-900 transition-all duration-300 flex items-center justify-center gap-2 text-sm font-semibold group">
-            <FiPhone size={16} />
-            2475-47-2820
+        <a
+          href="https://wa.me/542475472820?text=Hola%2C%20quiero%20consultar%20sobre%20un%20veh%C3%ADculo%20de%20renting"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-auto"
+        >
+          <button className="w-full py-3.5 rounded-xl bg-gray-900 text-white hover:bg-green-600 transition-all duration-300 flex items-center justify-center gap-2 text-sm font-semibold">
+            Consultar por WhatsApp
           </button>
         </a>
       </div>
